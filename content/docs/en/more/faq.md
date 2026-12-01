@@ -32,7 +32,7 @@ They are not an administrator and no enabled permission gives them **Connect** o
 
 ## An RDP connection fails straight away
 
-Casvisor connects to RDP itself, so the Casvisor server has to reach the asset's port 3389. The message in the tab says which step failed: a refused or timed-out connection points at the network or firewall, an authentication error at the account. Casvisor uses NLA; a server that only offers legacy RDP security is not supported.
+Casvisor connects to RDP itself, so the Casvisor server has to reach the asset's port 3389. The message in the tab says which step failed: a refused or timed-out connection points at the network or firewall, an authentication error at the account. Casvisor uses NLA, and falls back to the legacy RDP security layer when the server only allows that; requiring NLA on the server is the safer setting.
 
 ## A Telnet connection fails straight away
 

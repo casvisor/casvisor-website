@@ -9,7 +9,7 @@ description: "Casvisor用Go直接连接SSH、RDP、VNC、Telnet、MySQL、Postgr
 | 默认端口 | 22 | 5900 | 3389 | 23 | MySQL 3306、PostgreSQL 5432、SQL Server 1433、Oracle 1521、Redis 6379、MongoDB 27017、ClickHouse 9000、达梦 5236 | 80、443 |
 | 由谁处理 | Casvisor（Go） | Casvisor（Go） | Casvisor（Go，gordp） | Casvisor（Go） | Casvisor（Go） | Casvisor（Go反向代理） |
 | 浏览器里 | xterm.js终端 | noVNC画布 | 画布 | xterm.js终端 | 数据库控制台 | 网站本身，在自己的子域名上 |
-| 登录方式 | 私钥、密码、keyboard-interactive | VNC密码 | 用户名和密码，经NLA认证 | 在提示符处输入用户名和密码 | 用户名和密码 | HTTP基本认证，或网站自己的登录页 |
+| 登录方式 | 私钥、密码、keyboard-interactive | VNC密码 | 用户名和密码，经NLA认证；只允许RDP安全层的服务器放在加密的登录包里 | 在提示符处输入用户名和密码 | 用户名和密码 | HTTP基本认证，或网站自己的登录页 |
 | 复制、粘贴动作 | 不限制 | 由服务端限制 | 由服务端限制 | 不限制 | 有复制时显示结果的复制按钮 | 不起作用 |
 | 文件传输 | 文件面板、SFTP、scp、rsync | 无 | 文件面板、重定向的磁盘 | 无 | 有下载时可把结果导出成CSV | 上传和附件下载，每个请求按上传、下载权限检查 |
 | 命令记录和规则 | 有 | 无 | 无 | 有 | 有，按每条SQL语句、SQL Server批、Redis命令或MongoDB调用 | 有，按打开的页面和改东西的请求 |
@@ -46,7 +46,9 @@ Casvisor自己建立到VNC服务器的TCP连接，完成RFB握手，包括VNC密
 
 Casvisor用[gordp](https://github.com/casvisor/gordp)自己连接RDP，这是为Casvisor写的纯Go RDP客户端。它和服务器协商TLS和网络级身份验证（NLA，即CredSSP加NTLMv2），用资产的账号登录，把桌面发给浏览器，鼠标和键盘再反向传回去。密码不会离开服务器。支持Windows Server、Windows 10和11，以及基于FreeRDP的服务端，例如Ubuntu的远程桌面。
 
-和SSH一样，服务器的TLS证书也会被固定：第一次连接时把它的指纹记进**指纹**，以后证书不一样就拒绝连接。Windows会不时更新自签名的RDP证书，遇到这种情况，清空**指纹**再连一次。
+安全层设成**RDP**、又不要求NLA的服务器不接受TLS，这时Casvisor退回旧版RDP安全层：连接用RC4加密（FIPS加密级别用三重DES），密码放在加密的登录包里。这一层比TLS弱，更好的做法是改服务器：要求NLA，或者把安全层设成**协商**或**SSL**。
+
+和SSH一样，服务器的TLS证书也会被固定：第一次连接时把它的指纹记进**指纹**，以后证书不一样就拒绝连接。走旧版RDP安全层时固定的是服务器RSA密钥的指纹，所以以前走TLS的服务器不清空指纹就不会被降级。Windows会不时更新自签名的RDP证书，遇到这种情况，清空**指纹**再连一次。
 
 ### 画面
 
@@ -73,7 +75,6 @@ Casvisor用[gordp](https://github.com/casvisor/gordp)自己连接RDP，这是为
 - **H.264。** gordp不解码AVC编码，所以不会申请它们，Windows改发ClearCodec和RemoteFX Progressive。
 - **远程应用（RemoteApp）。** 只能打开整个桌面，不能只打开单个发布的程序。
 - **输入美式键盘以外的字符**，例如用输入法打字。按键按美式键盘的键位发送。
-- **旧版RDP安全层。** 既不支持TLS也不支持NLA的服务器连不上。
 
 ## Telnet
 

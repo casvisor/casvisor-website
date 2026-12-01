@@ -9,7 +9,7 @@ description: "Casvisor connects to SSH, RDP, VNC, Telnet, MySQL, PostgreSQL, SQL
 | Default port | 22 | 5900 | 3389 | 23 | MySQL 3306, PostgreSQL 5432, SQL Server 1433, Oracle 1521, Redis 6379, MongoDB 27017, ClickHouse 9000, Dameng 5236 | 80, 443 |
 | Handled by | Casvisor (Go) | Casvisor (Go) | Casvisor (Go, gordp) | Casvisor (Go) | Casvisor (Go) | Casvisor (Go reverse proxy) |
 | In the browser | xterm.js terminal | noVNC canvas | Canvas | xterm.js terminal | Database console | The website, on a subdomain of its own |
-| Logs in with | Private key, password, keyboard-interactive | VNC password | Username and password over NLA | Username and password typed at the prompts | Username and password | HTTP basic authentication, or the website's own sign-in page |
+| Logs in with | Private key, password, keyboard-interactive | VNC password | Username and password over NLA, or in the encrypted login packet on servers that only allow the RDP security layer | Username and password typed at the prompts | Username and password | HTTP basic authentication, or the website's own sign-in page |
 | Copy and Paste actions | Not enforced | Enforced by the server | Enforced by the server | Not enforced | Copy shows the copy button of results | No effect |
 | File transfer | File panel, SFTP, scp, rsync | No | File panel, redirected drive | No | CSV export of results, with Download | Uploads and attachments, checked per request against Upload and Download |
 | Command records and rules | Yes | No | No | Yes | Yes, per SQL statement, SQL Server batch, Redis command or MongoDB call | Yes, per page opened and per changing request |
@@ -46,7 +46,9 @@ When Copy or Paste is missing, the extended clipboard is not offered to the serv
 
 Casvisor connects to RDP itself with [gordp](https://github.com/casvisor/gordp), a pure-Go RDP client written for it. It negotiates TLS and Network Level Authentication (CredSSP with NTLMv2) with the server, logs in with the asset's account, and sends the desktop to the browser, with mouse and keyboard going back the other way. The password never leaves the server. It works with Windows Server, Windows 10 and 11, and FreeRDP-based servers such as Ubuntu's remote desktop.
 
-As with SSH, the server's TLS certificate is pinned: its fingerprint is recorded in **Fingerprint** on the first connection, and a different certificate later is refused. Windows renews its self-signed RDP certificate from time to time; when that happens, clear **Fingerprint** and connect again.
+A server whose security layer is set to **RDP** and that does not require NLA refuses TLS. Casvisor then falls back to the legacy RDP security layer: the connection is encrypted with RC4 (or Triple DES at the FIPS encryption level), and the password goes in the encrypted login packet. This layer is weaker than TLS, so the better fix is on the server: require NLA, or set the security layer to **Negotiate** or **SSL**.
+
+As with SSH, the server's TLS certificate is pinned: its fingerprint is recorded in **Fingerprint** on the first connection, and a different certificate later is refused. Over the legacy RDP security layer the fingerprint of the server's RSA key is pinned instead, so a server that was reached over TLS before cannot be made to fall back without the fingerprint being cleared. Windows renews its self-signed RDP certificate from time to time; when that happens, clear **Fingerprint** and connect again.
 
 ### The screen
 
@@ -73,7 +75,6 @@ When the user holds **Upload** or **Download** on the asset, Casvisor redirects 
 - **H.264.** gordp does not decode the AVC codecs, so it does not offer them, and Windows sends ClearCodec and RemoteFX Progressive instead.
 - **RemoteApp.** Only whole desktops are opened, not single published programs.
 - **Typing characters outside the US keyboard layout**, such as through an input method. Keys are sent as the keys of a US keyboard.
-- **Legacy RDP security.** Servers that offer neither TLS nor NLA cannot be reached.
 
 ## Telnet
 
