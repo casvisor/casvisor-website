@@ -24,6 +24,7 @@ Casvisor is an open-source bastion host (jump server). People sign in, with Casv
 - [Databases](./assets/databases.md): MySQL, PostgreSQL, SQL Server, Oracle, Redis, MongoDB, ClickHouse and Dameng in a console in the browser, and MySQL and PostgreSQL in DBeaver, Navicat, `mysql` and `psql` through the database proxy, with every statement recorded
 - [Patch management](./assets/patches.md): scan for system updates, install them and restart
 - [Jobs](./assets/jobs.md): run commands, scripts and file transfers on many servers at once
+- [AI agents](./assets/ai-agents.md): Claude Code, Codex and other agents on SSH assets through Casvisor's MCP server, under command rules and approval
 - [Users and administrators](./access-control/users-and-admins.md): the built-in accounts and their two-factor sign-in, who manages Casvisor and who only connects
 - [Permissions](./access-control/permissions.md): who may reach which asset, as which account, doing what, from where and when
 - [Login rules](./access-control/login-rules.md): allowing, rejecting or reviewing sign-ins by user, IP and time, and requiring two-step verification

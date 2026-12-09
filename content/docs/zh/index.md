@@ -24,6 +24,7 @@ Casvisor是一个开源堡垒机（跳板机）。用户用Casvisor自带的账�
 - [数据库](./assets/databases.md)：在浏览器的控制台里连MySQL、PostgreSQL、SQL Server、Oracle、Redis、MongoDB、ClickHouse和达梦，MySQL和PostgreSQL还能经数据库代理用DBeaver、Navicat、`mysql`、`psql`连，每条语句都有记录
 - [补丁管理](./assets/patches.md)：扫描系统更新、安装并重启
 - [作业中心](./assets/jobs.md)：在多台服务器上批量执行命令、脚本和分发文件
+- [AI智能体](./assets/ai-agents.md)：Claude Code、Codex等智能体经Casvisor的MCP服务操作SSH资产，受命令规则和审批约束
 - [用户和管理员](./access-control/users-and-admins.md)：自带账号和它的两步验证，谁管理Casvisor，谁只能连接
 - [权限](./access-control/permissions.md)：谁能从哪里、在什么时间、以哪个账号、对哪台资产做什么
 - [登录规则](./access-control/login-rules.md)：按用户、IP和时间放行、拒绝或复核登录，以及要求两步验证

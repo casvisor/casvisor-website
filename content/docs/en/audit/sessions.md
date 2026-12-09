@@ -35,7 +35,7 @@ Each session has these actions:
 
 The list can be exported as a CSV file or an Excel workbook with **Export**; see [Export and syslog](./export.md).
 
-Besides the connections people open, each asset a [job](../assets/jobs.md) runs on is a session, with the mode `job` and the user agent `Casvisor job`. It ends when the job is done on that asset, and stopping it stops the job there.
+Besides the connections people open, each asset a [job](../assets/jobs.md) runs on is a session, with the mode `job` and the user agent `Casvisor job`. It ends when the job is done on that asset, and stopping it stops the job there. An [AI agent](../assets/ai-agents.md) gets a session of the mode `agent` for each asset and account it works on, with the client *AI agent: &lt;token name&gt;*; it ends after 30 idle minutes or when the token expires or is revoked, and stopping it revokes the token too.
 
 ## Watching a session live
 

@@ -11,6 +11,7 @@ Casvisor is an open-source bastion host, also called a jump server. It sits betw
 - Casvisor fills in the server's account itself, so the password never reaches the browser or the SSH client. An asset can have several **system accounts**, and Casvisor can change their passwords on the servers on a schedule.
 - Each connection becomes a **session** that administrators see in the list, can watch live and cut off, and is **recorded** for playback in the browser. Commands run in SSH and Telnet sessions and statements run on databases are kept and can be blocked by **command rules**, files moved go into the **operation log** with every change made through the API, and a session ends by itself when its permission is taken away. All of it can be exported as CSV or Excel, summed up in [reports](../audit/reports.md) to print or email, or forwarded to syslog.
 - Administrators can also scan the servers for pending system updates and install them, under **Patches**, and run commands, scripts and file transfers on many servers at once, under **Jobs**.
+- **AI agents** such as Claude Code and Codex work on servers through Casvisor too, connecting to its MCP server with an agent token: they act with the permissions of the user who issued the token, never see a password or key, go through the command rules, and wait where a rule asks for approval, which the user can give from a phone. See [AI agents](../assets/ai-agents.md).
 
 Casvisor is one Go binary with a React web UI, licensed under Apache-2.0, and has no enterprise edition.
 
@@ -36,6 +37,7 @@ Casvisor is one Go binary with a React web UI, licensed under Apache-2.0, and ha
 
 - **All the protocols** are handled in Go inside Casvisor: the browser talks to Casvisor over a WebSocket and Casvisor talks to the server. Nothing is installed on the servers.
 - **The SSH gateway** is an SSH server inside Casvisor, on its own port. People sign in to it with a public key, and it opens the SSH connection to the asset for them.
+- **The MCP server** at `/api/mcp` is how AI agents reach SSH assets, with an agent token instead of a sign-in. Their commands and file changes go through the same permissions and command rules as people's, and are recorded in sessions of their own.
 - **Network gateways** reach assets in networks Casvisor cannot connect into, through an SSH jump host or an agent; see [Network gateways](../assets/network-gateways.md).
 - **Sign-in** uses Casvisor's own accounts, or Casdoor when it is configured, in which case users and groups live in Casdoor.
 - Assets and their system accounts, permissions, access requests, sessions, commands, SSH keys, patches, jobs and the operation log live in Casvisor's database, SQLite by default or MySQL. Recordings are files in `recordings/`.
@@ -58,6 +60,7 @@ Casvisor is one Go binary with a React web UI, licensed under Apache-2.0, and ha
 | Let people query a production database without its password, and stop `DROP TABLE` | [Databases](../assets/databases.md) |
 | Give developers kubectl to a cluster, only in their own namespace, with every request recorded | [Kubernetes](../assets/kubernetes.md) |
 | Run the same command, or copy a file, on a hundred servers | [Jobs](../assets/jobs.md) |
+| Let Claude Code fix a server without an SSH key of its own, and approve its config change from a phone | [AI agents](../assets/ai-agents.md) |
 | Send the audit trail to a SIEM | [Export and syslog](../audit/export.md) |
 | Find and install the pending updates of every server | [Patch management](../assets/patches.md) |
 

@@ -113,7 +113,7 @@ See [Connect Casdoor](../getting-started/casdoor.md) and [Users and administrato
 | --- | --- | --- |
 | `redisEndpoint` | empty | Empty keeps sign-in sessions as files under `tmp/`. Set it to a Redis address, such as `127.0.0.1:6379`, to keep them in Redis instead, so people stay signed in when the container is replaced. |
 | `logPostOnly` | `true` | Log only the calls that change something. See [Operation logs](../audit/operation-logs.md). |
-| `isDemoMode` | `false` | For a public demo: sessions end after 15 minutes, each client IP can have only a few open at a time, users can only stop their own sessions, the SSH gateway is off, and so are scheduled patch scans. |
+| `isDemoMode` | `false` | For a public demo: sessions end after 15 minutes, each client IP can have only a few open at a time, users can only stop their own sessions, the SSH gateway is off, and so are scheduled patch scans. Each user can have at most 3 [agent tokens](../assets/ai-agents.md) in use, each for at most a day, and the Agent tokens page shows how to try the demo with an AI agent. |
 
 ## Audit forwarding
 

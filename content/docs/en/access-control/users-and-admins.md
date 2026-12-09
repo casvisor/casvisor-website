@@ -62,7 +62,7 @@ An administrator of one organization cannot manage the assets or permissions of 
 Users who are not administrators:
 
 - land on the [workbench](../assets/connecting.md), which lists only the assets a [permission](./permissions.md) gives them **Connect** on;
-- can call only the API needed to list those assets, connect to them, move files in their own sessions, manage their own [SSH keys](../assets/ssh-gateway.md#registering-a-public-key), send and cancel their own [access requests](./access-requests.md), and set up their own two-factor sign-in;
+- can call only the API needed to list those assets, connect to them, move files in their own sessions, manage their own [SSH keys](../assets/ssh-gateway.md#registering-a-public-key), send and cancel their own [access requests](./access-requests.md), issue and revoke their own [agent tokens](../assets/ai-agents.md#agent-tokens), approve or reject what their own agents wait for on **Agent approvals**, and set up their own two-factor sign-in;
 - cannot see stored passwords, other people's sessions, recordings, the command records, jobs, or the operation log.
 
 A user with no permission at all signs in to an empty workbench, and can ask for access with an [access request](./access-requests.md).
