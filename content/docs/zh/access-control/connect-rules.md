@@ -17,6 +17,7 @@ description: "连接方式规则按用户、用户组、资产、资产标签和
 | 远程桌面连接 | 经远程桌面网关的mstsc |
 | kubectl | 用Casvisor签发的kubeconfig、经[Kubernetes代理](../assets/kubernetes.md#kubectl)的kubectl、Lens等Kubernetes客户端 |
 | 数据库客户端 | 经[数据库代理](../assets/local-clients.md#数据库客户端)的DBeaver、Navicat、DataGrip、`mysql`、`psql`等；被拒绝的用户取不到数据库令牌，之前签发的令牌连接时也会被拒绝 |
+| AI智能体 | Claude Code、Codex等[AI智能体](../assets/ai-agents.md)用智能体令牌经Casvisor的MCP服务访问 |
 
 ## 字段
 

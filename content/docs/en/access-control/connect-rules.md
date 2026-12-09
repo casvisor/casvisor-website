@@ -17,6 +17,7 @@ description: "Connect rules allow or reject ways to connect to assets, by user, 
 | Remote Desktop Connection | mstsc through the Remote Desktop Gateway |
 | kubectl | kubectl, Lens and other Kubernetes clients with a kubeconfig from Casvisor, through its [Kubernetes proxy](../assets/kubernetes.md#kubectl) |
 | Database client | DBeaver, Navicat, DataGrip, `mysql`, `psql` and the like through the [database proxy](../assets/local-clients.md#database-clients); a rejected user gets no database token, and a token issued before is refused when it connects |
+| AI agent | Claude Code, Codex and other [AI agents](../assets/ai-agents.md) through Casvisor's MCP server with an agent token |
 
 ## Fields
 
