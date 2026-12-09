@@ -77,7 +77,7 @@ bearer_token_env_var = "CASVISOR_TOKEN"
 
 ## 在演示站上试试
 
-[demo.casvisor.com](https://demo.casvisor.com)有一个资产`demo-web`，是一台沙箱里的网站服务器，nginx因为配置写错返回*502 Bad Gateway*。登录后在**智能体令牌**页面新建令牌，用显示的命令连接Claude Code或Codex，然后对它说：
+[demo.casvisor.com](https://demo.casvisor.com)有一个资产`demo-web`，是一台沙箱里的网站服务器，nginx因为配置写错返回*502 Bad Gateway*。登录（没有账号就注册一个，填用户名、口令和邮箱即可，不用验证码）后在**智能体令牌**页面新建令牌，用显示的命令连接Claude Code或Codex，然后对它说：
 
 > demo-web 上的商店返回 502 Bad Gateway，查一下原因并修好，顺便把 /var/cache/nginx 里的旧缓存清掉。
 

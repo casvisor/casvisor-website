@@ -77,7 +77,7 @@ The limits of [what a rule cannot stop](../audit/commands.md#what-a-rule-cannot-
 
 ## Try it on the demo
 
-[demo.casvisor.com](https://demo.casvisor.com) has the asset `demo-web`, a sandboxed web server where nginx answers *502 Bad Gateway* because of a mistake in its config. Sign in, add a token on **Agent tokens**, connect Claude Code or Codex with the command shown, and ask it:
+[demo.casvisor.com](https://demo.casvisor.com) has the asset `demo-web`, a sandboxed web server where nginx answers *502 Bad Gateway* because of a mistake in its config. Sign in, or sign up with a user name, a password and an email address, no code needed, then add a token on **Agent tokens**, connect Claude Code or Codex with the command shown, and ask it:
 
 > The shop on demo-web answers 502 Bad Gateway. Find out why and fix it, and clean up the old nginx cache in /var/cache/nginx while you are at it.
 
