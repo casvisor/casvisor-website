@@ -48,6 +48,8 @@ Casvisor connects to RDP itself with [gordp](https://github.com/casvisor/gordp),
 
 A server whose security layer is set to **RDP** and that does not require NLA refuses TLS. Casvisor then falls back to the legacy RDP security layer: the connection is encrypted with RC4 (or Triple DES at the FIPS encryption level), and the password goes in the encrypted login packet. This layer is weaker than TLS, so the better fix is on the server: require NLA, or set the security layer to **Negotiate** or **SSL**.
 
+Old Windows servers, such as Windows Server 2003 and 2008 or ones never updated for TLS 1.2, may fail the TLS handshake because they only speak TLS 1.0 or 1.1 or only have older cipher suites. Casvisor then tries once more with TLS 1.0 to 1.2 and the RSA key exchange, 3DES and RC4 cipher suites, and if TLS still fails, with the legacy RDP security layer when the server allows it without NLA. Servers that complete the TLS 1.2 handshake are never offered these. The better fix is again on the server: install the TLS 1.2 update for RDP and enable TLS 1.2.
+
 As with SSH, the server's TLS certificate is pinned: its fingerprint is recorded in **Fingerprint** on the first connection, and a different certificate later is refused. Over the legacy RDP security layer the fingerprint of the server's RSA key is pinned instead, so a server that was reached over TLS before cannot be made to fall back without the fingerprint being cleared. Windows renews its self-signed RDP certificate from time to time; when that happens, clear **Fingerprint** and connect again.
 
 ### The screen
