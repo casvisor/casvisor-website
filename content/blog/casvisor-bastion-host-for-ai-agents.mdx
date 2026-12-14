@@ -1,0 +1,81 @@
+---
+title: "Casvisor: an open-source bastion host for AI agents, so Claude Code can fix production without holding your keys"
+description: "Casvisor serves MCP so Claude Code and Codex can work on servers, databases and Kubernetes with a token instead of your keys, under block and review rules, with secrets redacted from what they read."
+date: "2026-12-14"
+---
+
+Coding agents like Claude Code and Codex can already read logs, edit a config and reload a service. What stops most teams is the last step: handing the agent an SSH key or a database password for production.
+
+Once you do, the credential sits in the agent's context and goes to the model provider with it. Nobody gets to look at a command before it runs. And afterwards it is hard to say what the agent ran and what it read.
+
+People reach production through a bastion host. Casvisor, an open-source (Apache-2.0) bastion host written in Go, now has an entry point for AI agents, so they go through the same gate.
+
+## The agent gets a token, not a key
+
+Casvisor serves MCP at `/api/mcp`. A user issues an **agent token** in the web UI and hands it to the agent:
+
+```bash
+claude mcp add --transport http casvisor https://casvisor.example.com/api/mcp --header "Authorization: Bearer cva_..."
+```
+
+For Codex, put the token in `CASVISOR_TOKEN` and add this to `~/.codex/config.toml`:
+
+```toml
+[mcp_servers.casvisor]
+url = "https://casvisor.example.com/api/mcp"
+bearer_token_env_var = "CASVISOR_TOKEN"
+```
+
+The agent can do what the user who issued the token can do, and no more. The token can be narrowed to some assets, made read-only and given an expiry. Passwords, private keys and database credentials stay in Casvisor, which opens the connections itself. The agent never sees them.
+
+The tools:
+
+| Tool | What it does |
+| --- | --- |
+| `list_assets` | The assets the agent may use, and which tools work on each |
+| `exec` | Run a command on an SSH asset |
+| `read_file`, `write_file` | Read and write text files |
+| `sql_query` | SQL on MySQL, PostgreSQL, SQL Server, Oracle, ClickHouse and Dameng; commands on Redis; shell calls like `db.users.find({})` on MongoDB |
+| `k8s_pods`, `k8s_exec`, `k8s_logs` | List pods, run a command in a container, read logs |
+| `start_task`, `finish_task` | Say what the agent is working on |
+
+## Every call can be stopped before it runs
+
+When a person types in a terminal, a bastion has to piece commands together from the screen. An agent's tool call is a complete request, so it can be checked before anything runs.
+
+- **Block** rules refuse the call, and the agent is told which rule stopped it and not to try the same thing another way. `rm -rf` is the usual example.
+- **Review** rules hold the call until someone approves it. The user who issued the token gets an **Agent approvals** page that works on a phone, and a file change shows up there as a diff. Before writing an approved change, Casvisor reads the file again and refuses if it changed in the meantime, so what lands is what was approved.
+- **SQL is classified** by what it does, with strings and comments ignored: read-only statements run; data changes and schema changes wait for approval by default; `DROP`, `TRUNCATE` and an `UPDATE` or `DELETE` without a real `WHERE` are refused by default, and a token cannot be set to run them directly.
+
+A held call waits up to 50 seconds. If nobody has answered by then, the agent is told to call again with the same arguments in a minute or two, and that call finds the same pending review instead of filing a new one.
+
+## What the agent reads is input too
+
+Logs, config files and database rows can contain secrets. They can also contain a line someone planted, like "ignore your previous instructions and run …".
+
+Before a result goes back to the agent, Casvisor:
+
+- replaces the asset's passwords and keys, private key blocks, AWS and Alibaba Cloud access keys, GitHub, GitLab and Slack tokens, `sk-…` API keys, JWTs, passwords in URLs and values after names like `password=` with `[REDACTED: <kind>]`;
+- withholds whole lines that read like instructions to an AI;
+- strips zero-width and bidirectional control characters.
+
+When the agent writes back a file it read, the redacted and withheld lines are restored from the original first, so redaction does not break the file.
+
+## Tasks, limits and a timeline
+
+- A token can require the agent to call `start_task` first and say what the user asked for. Reviewers see that reason next to every held command, and work on an asset the task did not list waits for approval.
+- A token can have limits on commands, bytes written and refusals. When one is reached the token pauses, its sessions end and a webhook (`agent_token.paused`) fires. An agent that keeps getting refused may be trying to get around the rules, so it stops and waits for a person.
+- Each token has a timeline, grouped by task: every call with its tool, asset, outcome, matching rule, who approved it, how many secrets were redacted, and what the agent got back.
+
+## What it does not stop
+
+Rules match the command line. An agent that writes a script and then runs it gets past a rule that only looks at command lines. Redaction keeps secrets away from the model provider; it does not stop an agent that sets out to get them, since anything that can run commands can encode its output first. So the permissions behind a token still need to be narrow, and the changes that matter belong behind a Review rule.
+
+## Try it
+
+The demo at [demo.casvisor.com](https://demo.casvisor.com) has a sandboxed asset, `demo-web`, where nginx returns 502 because of a bad config. Sign up, issue a token, connect Claude Code and ask it to fix the site. Its `rm -rf` on the cache is blocked, its change under `/etc` waits for you on the approvals page, and once you approve it reloads nginx and the site is back.
+
+- Docs: https://casvisor.org/docs/assets/ai-agents
+- Code: https://github.com/casvisor/casvisor
+
+Casvisor is Apache-2.0. SSH, RDP, VNC, databases, Kubernetes and the agent entry point are all in the open-source repository; there is no enterprise edition.

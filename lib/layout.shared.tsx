@@ -69,8 +69,8 @@ export const translations = i18n
   });
 
 const navText = {
-  en: { docs: 'Docs', roadmap: 'Roadmap', community: 'Community' },
-  zh: { docs: '文档', roadmap: '路线图', community: '社区' },
+  en: { docs: 'Docs', roadmap: 'Roadmap', blog: 'Blog', community: 'Community' },
+  zh: { docs: '文档', roadmap: '路线图', blog: '博客', community: '社区' },
 };
 
 const community = [
@@ -95,6 +95,7 @@ export function baseOptions(lang: string): BaseLayoutProps {
     links: [
       { text: text.docs, url: `/${lang}/docs`, active: 'nested-url' },
       { text: text.roadmap, url: `/${lang}/docs/more/roadmap` },
+      { text: text.blog, url: `/${lang}/blog`, active: 'nested-url' },
       {
         type: 'menu',
         text: text.community,
