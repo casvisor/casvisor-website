@@ -27,6 +27,7 @@ Casvisor tells people of what needs them through webhooks, on the **Webhooks** p
 | `job_schedule.missed` | A [job schedule](../assets/jobs.md#job-schedules)'s time came and no job started |
 | `account_risk.found` | A scan found [account risks](../assets/accounts.md#account-risks) that the scans before did not: their number, how many are high, and the first 10 |
 | `account_backup.failed` | An [account backup](../assets/accounts.md#account-backups) was not made or not sent |
+| `agent_token.paused` | The token of an [AI agent](../assets/ai-agents.md#limits-and-pausing) was paused, by its limits or by hand, with the reason |
 | `report.failed` | A [scheduled report](./reports.md#scheduled-reports) was not made or not sent |
 
 Events are sent in the background, so a slow or failing webhook holds nothing up; a failure is written to Casvisor's log.

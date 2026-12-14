@@ -27,6 +27,7 @@ Casvisor通过**Webhook**页面里的Webhook通知需要处理的人。每个Web
 | `job_schedule.missed` | [计划作业](../assets/jobs.md#计划作业)到了时间，但没有启动作业 |
 | `account_risk.found` | 一次扫描发现了之前没有的[账号风险](../assets/accounts.md#风险账号)：新增几条、其中高风险几条，以及前10条 |
 | `account_backup.failed` | [账号备份](../assets/accounts.md#账号备份)没能生成或没能发出 |
+| `agent_token.paused` | [AI智能体](../assets/ai-agents.md#额度和暂停)的令牌因达到额度或被手动暂停，带上原因 |
 | `report.failed` | [定时报表](./reports.md#定时报表)没能生成或没能发出 |
 
 事件在后台发送，慢或失败的Webhook不会拖住别的操作；发送失败记在Casvisor的日志里。

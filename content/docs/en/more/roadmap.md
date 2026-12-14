@@ -1,6 +1,6 @@
 ---
 title: "Roadmap"
-description: "What is done and what is being built next in Casvisor: done are system accounts with password rotation, access requests, databases, jobs and syslog forwarding; Kubernetes with kubectl and namespace permissions; an MCP server for AI agents; next are the rest of RDP, more for AI agents, and compliance in China."
+description: "What is done and what is being built next in Casvisor: done are system accounts with password rotation, access requests, databases, jobs and syslog forwarding; Kubernetes with kubectl and namespace permissions; an MCP server for AI agents on servers, databases and Kubernetes; next are the rest of RDP, more for AI agents, and compliance in China."
 ---
 
 Casvisor is being rebuilt, in the open, into a complete bastion host. This is the order of work. Progress shows up as commits on [casvisor/casvisor](https://github.com/casvisor/casvisor) and as changes to this manual. Ideas and objections are welcome in [issues](https://github.com/casvisor/casvisor/issues).
@@ -51,7 +51,7 @@ Casvisor is being rebuilt, in the open, into a complete bastion host. This is th
 - [Casvisor's browser](../assets/websites.md#casvisors-browser): websites opened in a Chrome on the server that signs in with a password the user never sees, reaches only that website, keeps the clipboard, uploads and downloads to the permission, and records the screen.
 
 - [Kubernetes](../assets/kubernetes.md): shells, logs and file transfer for containers in the browser, kubectl through Casvisor with kubeconfigs it issues, and permissions by namespace and read-only.
-- [AI agents](../assets/ai-agents.md): Claude Code, Codex and other agents work on SSH assets through Casvisor's MCP server with an agent token, under the user's permissions and the command rules, with risky commands and file changes waiting for approval by the user who issued the token, on a page made for the phone, or by an administrator, and every call recorded.
+- [AI agents](../assets/ai-agents.md): Claude Code, Codex and other agents work on SSH servers, databases and Kubernetes through Casvisor's MCP server with an agent token, under the user's permissions and the command rules, with risky commands, SQL and file changes waiting for approval by the user who issued the token, on a page made for the phone, or by an administrator. Secrets in what they read are redacted and lines addressed to an AI withheld, they say what task they are on, their tokens pause at their limits, and every call is on the token's timeline with what the agent got back.
 
 ## Next
 
@@ -59,7 +59,7 @@ Casvisor is being rebuilt, in the open, into a complete bastion host. This is th
 
 ## Later
 
-- **More for AI agents**: rules that judge what a command does rather than how it is written, and tokens bound to one task.
+- **More for AI agents**: rules that judge what a command does rather than how it is written, checking a change in a copy before it reaches the server, and undoing what an agent did.
 - **Compliance in China**: the bastion host requirements of MLPS level 3 (等保三级) and the SM2, SM3 and SM4 algorithms.
 
 ## Not planned

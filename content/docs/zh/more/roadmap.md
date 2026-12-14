@@ -1,6 +1,6 @@
 ---
 title: "路线图"
-description: "Casvisor已经做完的和接下来要做的：已做完系统账号与自动改密、访问申请、数据库、作业中心和syslog转发；Kubernetes（含kubectl和按命名空间授权）；AI智能体的MCP服务；接下来是补全RDP、AI智能体的后续和国内合规。"
+description: "Casvisor已经做完的和接下来要做的：已做完系统账号与自动改密、访问申请、数据库、作业中心和syslog转发；Kubernetes（含kubectl和按命名空间授权）；AI智能体的MCP服务（服务器、数据库和Kubernetes）；接下来是补全RDP、AI智能体的后续和国内合规。"
 ---
 
 Casvisor正在公开地重做成一个完整的堡垒机。下面是工作的先后顺序。进展会体现在[casvisor/casvisor](https://github.com/casvisor/casvisor)的提交和本手册的更新里。欢迎在[issue](https://github.com/casvisor/casvisor/issues)里提想法和反对意见。
@@ -51,7 +51,7 @@ Casvisor正在公开地重做成一个完整的堡垒机。下面是工作的先
 - [Casvisor浏览器](../assets/websites.md#casvisor浏览器)：网站在服务器上的Chrome里打开，用用户看不到的口令登录，只能访问这个网站，剪贴板、上传和下载跟着权限走，全程录屏。
 
 - [Kubernetes](../assets/kubernetes.md)：在浏览器里进容器、看日志、传文件，用Casvisor签发的kubeconfig经Casvisor使用kubectl，权限可以按命名空间和只读来限定。
-- [AI智能体](../assets/ai-agents.md)：Claude Code、Codex等智能体用智能体令牌经Casvisor的MCP服务操作SSH资产，按用户的权限和命令规则执行，高危命令和文件改动等签发令牌的用户（在适合手机的审批页上）或管理员批准，每次调用都有记录。
+- [AI智能体](../assets/ai-agents.md)：Claude Code、Codex等智能体用智能体令牌经Casvisor的MCP服务操作SSH服务器、数据库和Kubernetes，按用户的权限和命令规则执行，高危命令、SQL和文件改动等签发令牌的用户（在适合手机的审批页上）或管理员批准；读到的密钥会被打码、写给AI的行会被扣下，智能体要说明在做什么任务，令牌达到额度会自动暂停，每次调用连同智能体拿到的内容都记在令牌的时间线上。
 
 ## 接下来
 
@@ -59,7 +59,7 @@ Casvisor正在公开地重做成一个完整的堡垒机。下面是工作的先
 
 ## 再往后
 
-- **AI智能体的后续**：按命令实际做了什么（而不是怎么写的）来判断的规则、只对一个任务有效的令牌。
+- **AI智能体的后续**：按命令实际做了什么（而不是怎么写的）来判断的规则、改动先在副本上验证再落到服务器上、撤销智能体做过的改动。
 - **国内合规**：等保三级对堡垒机的要求，以及SM2、SM3、SM4国密算法。
 
 ## 不打算做的
